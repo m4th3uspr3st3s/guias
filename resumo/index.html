@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A mensagem das oito · material gratuito para médicos</title>
+<meta name="description" content="O passo a passo para montar com o Claude um resumo do seu dia que chega sozinho no celular.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0d120e;--surface:#161c14;--surface-2:#1c231a;--ink:#f7f5f0;--mute:#b9bfb3;--sage:#45624e;--sage-400:#7a9b6d;--sage-t:#c8e0cf;--br:#a67c52;--brl:#c9a47a;--erro:#e8a48a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+  main{max-width:460px;margin:0 auto;padding:28px 20px 44px}
+  .selo{display:inline-block;border:1px solid var(--brl);color:var(--brl);font-weight:600;font-size:12px;letter-spacing:.6px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  h1{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:40px;line-height:1.05;margin:16px 0 10px}
+  .promessa{font-size:16px;color:var(--mute);margin:0 0 20px}
+  .previa{background:var(--surface);border:1px solid #26301f;border-radius:18px;padding:14px 16px;margin-bottom:20px}
+  .previa .t{font-size:11px;font-weight:700;color:var(--sage-t);letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px}
+  .bolha{background:var(--surface-2);border-radius:6px 14px 14px 14px;padding:8px 12px;font-size:14px;margin:6px 0;width:fit-content;max-width:100%}
+  .ex{font-size:11px;color:var(--mute);margin-top:6px}
+  h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:22px;margin:0 0 8px}
+  ul.leva{list-style:none;padding:0;margin:0 0 22px}
+  ul.leva li{padding-left:24px;position:relative;margin:8px 0;font-size:15px}
+  ul.leva li::before{content:"";position:absolute;left:2px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--sage-400)}
+  form,.pronto{background:var(--surface);border:1px solid #26301f;border-radius:20px;padding:20px}
+  form > p{margin:0 0 6px;font-size:14px;text-align:center;color:var(--mute)}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  .opc{font-weight:400;color:var(--mute)}
+  input,select{width:100%;border:1.5px solid #33402c;border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--sage-400);outline-offset:1px}
+  .crm{display:flex;gap:8px}.crm input{flex:1}.crm select{width:92px;flex:none}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0 4px;font-size:13px;line-height:1.45;color:var(--mute)}
+  .consent input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--sage-400)}
+  .consent label{margin:0;font-weight:400;font-size:13px}
+  a{color:var(--sage-t)}
+  button,.botao{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;background:var(--sage);color:var(--ink);font-size:16px;font-weight:700;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer}
+  button[disabled]{opacity:.6}
+  .botao.claro{background:transparent;border:1.5px solid var(--brl);color:var(--brl)}
+  .seguro{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+  .erro{color:var(--erro);font-size:13px;margin-top:10px;min-height:1em}
+  .mel{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+  .pronto{display:none}
+  .pronto h2{font-size:26px}
+  .pronto p{margin:8px 0;color:var(--mute)}
+  .sep{border:0;border-top:1px solid #26301f;margin:22px 0 16px}
+  footer{margin-top:26px;font-size:12px;color:var(--mute);text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+  <span class="selo">Material gratuito · para médicos</span>
+  <h1>A mensagem das oito</h1>
+  <p class="promessa">O passo a passo para montar com o Claude um resumo do seu dia que chega sozinho no celular.</p>
+
+  <div class="previa" aria-label="Exemplo da mensagem">
+    <div class="t">Segunda a sexta · 08:05</div>
+    <div class="bolha">Bom dia! Terça, 01/12</div>
+    <div class="bolha">3 consultas hoje, às 14h, 16h e 18h</div>
+    <div class="bolha">1 pagamento pendente, Ana R.</div>
+    <div class="bolha">Carlos M. e Júlia S. esperam resposta</div>
+    <div class="ex">exemplo com dados fictícios</div>
+  </div>
+
+  <h2>O que você leva</h2>
+  <ul class="leva">
+    <li>Os 5 passos, do zero à primeira mensagem</li>
+    <li>Como agendar no Windows, no Agendador de Tarefas</li>
+    <li>Por onde a mensagem pode chegar e o cuidado de cada caminho</li>
+    <li>Os 3 tropeços que eu já tive, para você não ter</li>
+  </ul>
+
+  <form id="f" novalidate>
+    <p>Preencha para receber o guia em PDF.</p>
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" autocomplete="name" maxlength="120" required>
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required>
+    <label for="whatsapp">WhatsApp com DDD</label>
+    <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" maxlength="20" required>
+    <label for="crm">CRM <span class="opc">(opcional)</span></label>
+    <div class="crm">
+      <input id="crm" name="crm" inputmode="numeric" placeholder="Número" maxlength="10" aria-label="Número do CRM">
+      <select id="uf" name="uf" aria-label="UF do CRM">
+        <option value="">UF</option>
+        <option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option>
+      </select>
+    </div>
+    <div class="mel" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+    <div class="consent">
+      <input type="checkbox" id="ok" name="ok" required>
+      <label for="ok" id="ok-texto">Aceito receber o guia e mensagens sobre IA no consultório por e-mail e WhatsApp. Li a <a href="../privacidade/">política de privacidade</a>.</label>
+    </div>
+    <button id="enviar" type="submit">Receber o guia</button>
+    <div class="erro" id="erro" role="alert"></div>
+    <div class="seguro">Não vendemos seus dados. Você pode pedir a exclusão a qualquer momento.</div>
+  </form>
+
+  <section class="pronto" id="pronto" aria-live="polite">
+    <h2>Pronto, o guia é seu.</h2>
+    <p>Ele abre no Google Drive. Salve no celular para seguir os passos com calma.</p>
+    <a class="botao" id="pdf" href="https://drive.google.com/file/d/18vbhWzeFLUBSUTvoYXCdKYKttHpff2D9/view?usp=sharing" target="_blank" rel="noopener">Abrir o PDF</a>
+    <hr class="sep">
+    <p>Quer saber onde mais a IA entra no seu consultório? Faça o teste <strong>IA no consultório</strong>, de uns 3 minutos.</p>
+    <a class="botao claro" href="https://m4th3uspr3st3s.github.io/teste-ia/" target="_blank" rel="noopener">Fazer o teste</a>
+  </section>
+
+  <footer>
+    Dr. Matheus Prestes · Médico · CRM/SP 235.420 · Mentor de IA para médicos<br>
+    Amplify Health · <a href="../privacidade/">Política de privacidade</a>
+  </footer>
+</main>
+<script>
+(() => {
+  const CFG = { url: 'https://zmssfmbphxlpstdquypp.supabase.co', chave: 'sb_publishable_stqTc5CYCjeOP4vzncUTlA_gB33h3ro', tabela: 'cadastros_materiais', material: 'resumo' };
+  const $ = (id) => document.getElementById(id);
+  const origem = (new URLSearchParams(location.search).get('origem') || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60) || null;
+  const mostrarPronto = () => { $('f').style.display = 'none'; $('pronto').style.display = 'block'; $('pronto').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('f').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const erro = $('erro'); erro.textContent = '';
+    if ($('site').value) { mostrarPronto(); return; }
+    const nome = $('nome').value.trim().replace(/\s+/g, ' ');
+    const email = $('email').value.trim().toLowerCase();
+    const whatsapp = $('whatsapp').value.replace(/\D/g, '');
+    const crm = $('crm').value.replace(/\D/g, '') || null;
+    const uf = $('uf').value || null;
+    if (nome.length < 2) return (erro.textContent = 'Escreva o seu nome.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return (erro.textContent = 'Confira o e-mail.');
+    if (whatsapp.length < 10 || whatsapp.length > 13) return (erro.textContent = 'Confira o WhatsApp, com DDD.');
+    if (!$('ok').checked) return (erro.textContent = 'Para receber o guia, marque o aceite.');
+    const botao = $('enviar'); botao.disabled = true; botao.textContent = 'Enviando...';
+    const corpo = { material: CFG.material, nome, email, whatsapp, crm, crm_uf: crm ? uf : null, consentimento: true, consentimento_texto: $('ok-texto').textContent.trim(), origem };
+    try {
+      const r = await fetch(`${CFG.url}/rest/v1/${CFG.tabela}`, { method: 'POST', headers: { apikey: CFG.chave, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(corpo) });
+      if (!r.ok) throw new Error(String(r.status));
+    } catch (e) {
+      console.warn('cadastro não registrado', e && e.message);
+    }
+    mostrarPronto();
+  });
+})();
+</script>
+</body>
+</html>
