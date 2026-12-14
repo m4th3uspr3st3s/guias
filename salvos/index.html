@@ -67,22 +67,6 @@
   <h1>Pedi pra IA transformar os meus posts salvos em conteúdo pros meus pacientes</h1>
   <p class="promessa">Aqui estão os 2 pedidos que eu fiz. O primeiro é pro Muse, a IA da Meta, separar os seus salvos por tema. O segundo é pro Claude dizer o que dali vira conteúdo pro seu paciente. É só copiar e colar.</p>
 
-  <div class="previa" aria-label="Exemplo do resultado">
-    <div class="t">O que o Claude devolve</div>
-    <div class="linha"><div class="caixa">Post salvo</div><div><span>Alguém contando que acorda às 3h com a cabeça a mil</span></div></div>
-    <div class="linha"><div class="caixa">O que fez parar</div><div><span>A madrugada acordado, olhando o teto</span></div></div>
-    <div class="linha"><div class="caixa">Post</div><div><b>“Acordar às 3h e não conseguir voltar a dormir.”</b><span>Reel</span></div></div>
-    <div class="ex">exemplo, não é salvo real</div>
-  </div>
-
-  <h2>O que você leva</h2>
-  <ul class="leva">
-    <li>O pedido para o Muse montar a planilha dos seus salvos por tema</li>
-    <li>O pedido para o Claude dizer o que dali vira conteúdo pro paciente</li>
-    <li>As 6 perguntas para fazer antes de publicar</li>
-    <li>Tudo também num guia em PDF, para guardar no celular</li>
-  </ul>
-
   <form id="f" novalidate>
     <p>Preencha para ver os dois pedidos.</p>
     <label for="nome">Nome</label>
@@ -108,6 +92,16 @@
     <div class="erro" id="erro" role="alert"></div>
     <div class="seguro">Não vendemos seus dados. Você pode pedir a exclusão a qualquer momento.</div>
   </form>
+
+  <section id="leva" style="margin-top:28px">
+    <h2>O que você leva</h2>
+    <ul class="leva">
+      <li>O pedido para o Muse montar a planilha dos seus salvos por tema</li>
+      <li>O pedido para o Claude dizer o que dali vira conteúdo pro paciente</li>
+      <li>As 6 perguntas para fazer antes de publicar</li>
+      <li>Tudo também num guia em PDF, para guardar no celular</li>
+    </ul>
+  </section>
 
   <section class="pronto" id="pronto" aria-live="polite">
     <h2>Pronto, os pedidos são seus.</h2>
@@ -180,7 +174,7 @@ Não copie o texto de quem publicou. Não prometa resultado, não cite remédio 
   const CFG = { url: 'https://zmssfmbphxlpstdquypp.supabase.co', chave: 'sb_publishable_stqTc5CYCjeOP4vzncUTlA_gB33h3ro', tabela: 'cadastros_materiais', material: 'salvos' };
   const $ = (id) => document.getElementById(id);
   const origem = (new URLSearchParams(location.search).get('origem') || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60) || null;
-  const mostrarPronto = () => { $('f').style.display = 'none'; $('pronto').style.display = 'block'; $('pronto').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const mostrarPronto = () => { $('f').style.display = 'none'; $('leva').style.display = 'none'; $('pronto').style.display = 'block'; $('pronto').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   document.querySelectorAll('.copiar').forEach((bt) => bt.addEventListener('click', async () => {
     const alvo = $(bt.dataset.alvo);
     try { await navigator.clipboard.writeText(alvo.textContent); }
