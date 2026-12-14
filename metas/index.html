@@ -67,23 +67,6 @@
   <h1>Metas de 2027 em ações de 5 minutos</h1>
   <p class="promessa">O pedido que eu usei para o Claude me entrevistar e transformar cada meta numa ação pequena, que cabe na semana de quem atende.</p>
 
-  <div class="previa" aria-label="Exemplo do resultado">
-    <div class="t">A página que sai no fim</div>
-    <div class="linha"><div class="caixa">Consultório</div><div><b>Responder paciente no mesmo dia</b><span>5 min às 12h30: limpar as mensagens da manhã</span></div></div>
-    <div class="linha"><div class="caixa">Dinheiro</div><div><b>Montar uma reserva</b><span>5 min no domingo: transferir e anotar o valor</span></div></div>
-    <div class="linha"><div class="caixa">Vida</div><div><b>Voltar a correr</b><span>5 min depois do plantão: deixar a roupa separada</span></div></div>
-    <div class="ex">exemplo com dados fictícios</div>
-  </div>
-
-  <h2>O que você leva</h2>
-  <ul class="leva">
-    <li>O pedido completo, pronto para copiar e colar</li>
-    <li>Como deixar o Claude no modo que eu usei</li>
-    <li>Como responder à entrevista para o plano sair com a sua cara</li>
-    <li>A revisão de 10 minutos no domingo, para o plano não morrer em março</li>
-    <li>Tudo também num guia em PDF, para guardar no celular</li>
-  </ul>
-
   <form id="f" novalidate>
     <p>Preencha para ver o pedido completo.</p>
     <label for="nome">Nome</label>
@@ -109,6 +92,17 @@
     <div class="erro" id="erro" role="alert"></div>
     <div class="seguro">Não vendemos seus dados. Você pode pedir a exclusão a qualquer momento.</div>
   </form>
+
+  <section id="leva" style="margin-top:28px">
+    <h2>O que você leva</h2>
+    <ul class="leva">
+      <li>O pedido completo, pronto para copiar e colar</li>
+      <li>Como deixar o Claude no modo que eu usei</li>
+      <li>Como responder à entrevista para o plano sair com a sua cara</li>
+      <li>A revisão de 10 minutos no domingo, para o plano não morrer em março</li>
+      <li>Tudo também num guia em PDF, para guardar no celular</li>
+    </ul>
+  </section>
 
   <section class="pronto" id="pronto" aria-live="polite">
     <h2>Pronto, o pedido é seu.</h2>
@@ -172,7 +166,7 @@ Comece pela primeira pergunta.</pre>
   const CFG = { url: 'https://zmssfmbphxlpstdquypp.supabase.co', chave: 'sb_publishable_stqTc5CYCjeOP4vzncUTlA_gB33h3ro', tabela: 'cadastros_materiais', material: 'metas' };
   const $ = (id) => document.getElementById(id);
   const origem = (new URLSearchParams(location.search).get('origem') || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60) || null;
-  const mostrarPronto = () => { $('f').style.display = 'none'; $('pronto').style.display = 'block'; $('pronto').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  const mostrarPronto = () => { $('f').style.display = 'none'; $('leva').style.display = 'none'; $('pronto').style.display = 'block'; $('pronto').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $('copiar').addEventListener('click', async () => {
     const texto = $('pedido').textContent;
     try { await navigator.clipboard.writeText(texto); }
